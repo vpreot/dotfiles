@@ -1,0 +1,34 @@
+shell = { program = "/bin/bash", args = ["-l",] }
+
+[font]
+size = 16.0
+
+[font.bold]
+family = "Comic Mono"
+style = "Bold"
+
+# [font.bold_italic]
+# family = "Comic Mono"
+# style = "Bold Italic"
+# 
+# [font.italic]
+# family = "Comic Mono"
+# style = "Italic"
+
+[font.normal]
+family = "Comic Mono"
+style = "Normal"
+
+[window]
+decorations = "Full"
+dynamic_padding = true
+opacity = 1
+blur = false
+resize_increments = true
+
+[cursor]
+style.shape = "Block"
+style.blinking = "On"
+
+[env]
+TERM = "xterm-256color"

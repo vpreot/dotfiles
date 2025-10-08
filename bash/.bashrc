@@ -129,3 +129,8 @@ set -o emacs
 
 [ -f "/home/debian/.ghcup/env" ] && . "/home/debian/.ghcup/env" # ghcup-env
 
+# if running mac execute the following
+if [[ $OSTYPE == 'darwin'* ]]; then
+	export PATH="/opt/homebrew/bin:$PATH"
+	export BASH_SILENCE_DEPRECATION_WARNING=1
+fi
