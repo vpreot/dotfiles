@@ -1,4 +1,4 @@
-shell = { program = "/bin/bash", args = ["-l",] }
+shell = { program = "/usr/bin/env", args = ["bash", "-l",] }
 
 [font]
 size = 16.0
@@ -7,13 +7,13 @@ size = 16.0
 family = "Comic Mono"
 style = "Bold"
 
-# [font.bold_italic]
-# family = "Comic Mono"
-# style = "Bold Italic"
-# 
-# [font.italic]
-# family = "Comic Mono"
-# style = "Italic"
+[font.bold_italic]
+family = "Comic Mono"
+style = "Bold Italic"
+
+[font.italic]
+family = "Comic Mono"
+style = "Italic"
 
 [font.normal]
 family = "Comic Mono"
