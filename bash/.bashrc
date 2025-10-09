@@ -56,7 +56,7 @@ if [ -n "$force_color_prompt" ]; then
     fi
 fi
 
-# PS1 colors
+# PS1 colors (for setting colors in the prompt)
 GREEN="$(tput setaf 2)"
 BLUE="$(tput setaf 4)"
 MAGENTA="$(tput setaf 5)"
@@ -67,7 +67,7 @@ if [ "$color_prompt" = yes ]; then
     # debian default
     # PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
 
-    # mine
+    # my ps1
     PS1='${debian_chroot:+($debian_chroot)}\[$GREEN\]\u\[$RESET\]:\[$CYAN\]\w \[$MAGENTA\]λ \[$RESET\]'
 else
     # debian default
@@ -124,13 +124,43 @@ if ! shopt -oq posix; then
   fi
 fi
 
+# START OF USER MODIFICATIONS
+
 set EDITOR="emacs"
 set -o emacs
 
 [ -f "/home/debian/.ghcup/env" ] && . "/home/debian/.ghcup/env" # ghcup-env
 
-# if running mac execute the following
-if [[ $OSTYPE == 'darwin'* ]]; then
-	export PATH="/opt/homebrew/bin:$PATH"
-	export BASH_SILENCE_DEPRECATION_WARNING=1
+# depending on the system kernel execute the following
+RUNNING_KERNEL=$(uname)
+if [[ $RUNNING_KERNEL == 'Darwin' ]]; then
+    export PATH="/opt/homebrew/bin:$PATH"
+    export BASH_SILENCE_DEPRECATION_WARNING=1
+    export FONT_PATH="$HOME/Library/Fonts"
+elif [[ $RUNNING_KERNEL == 'Linux' ]]; then
+    export FONT_PATH="$HOME/.fonts"
 fi
+
+if [[ ! -d FONT_PATH ]]; then
+    # If the fonts directory does not exist, create it
+    mkdir -p $FONT_PATH;
+fi
+
+SERIOUS_SHANNS_NERD_REGULAR="https://kabeech.github.io/serious-shanns/SeriousShanns/nerdfont/SeriousShannsNerdFont-Regular.otf"
+SERIOUS_SHANNS_NERD_ITALIC="https://kabeech.github.io/serious-shanns/SeriousShanns/nerdfont/SeriousShannsNerdFont-Italic.otf"
+SERIOUS_SHANNS_NERD_BOLD="https://kabeech.github.io/serious-shanns/SeriousShanns/otf/SeriousShanns-Bold.otf"
+SERIOUS_SHANNS_NERD_BOLD_ITALIC="https://kabeech.github.io/serious-shanns/SeriousShanns/otf/SeriousShanns-BoldItalic.otf"
+
+FONTS=($SERIOUS_SHANNS_NERD_REGULAR, $SERIOUS_SHANNS_NERD_ITALIC, $SERIOUS_SHANNS_NERD_BOLD, $SERIOUS_SHANNS_NERD_BOLD_ITALIC)
+
+# for font in ${FONTS[@]}; do
+#     echo "iterated through $font";
+#     if [[ -z "$FONT_PATH/${!font}" ]]; then
+# 	if wget -P $FONT_PATH "$font"; then
+# 	    echo "Font $font downloaded"
+# 	else
+# 	    >&2 echo "Font link for ${!font} can't be downloaded! Aborting..."
+# 	    break
+# 	fi
+#     fi
+# done
